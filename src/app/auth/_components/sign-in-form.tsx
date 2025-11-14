@@ -10,13 +10,15 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import useAuth from "@/hooks/use-auth";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
 
 const formSchema = z.object({
-  email: z.string().email("Invalid email address"),
+  email: z.email("Invalid email address"),
   password: z.string().min(6, "Password must be at least 6 characters"),
 });
 
@@ -24,7 +26,9 @@ interface SignInFormProps {
   role: "user" | "admin";
 }
 
-export function SignInForm({ role }: SignInFormProps) {
+export function SignInForm() {
+  const router = useRouter();
+  const { login } = useAuth();
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -33,15 +37,14 @@ export function SignInForm({ role }: SignInFormProps) {
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
+  async function onSubmit(values: z.infer<typeof formSchema>) {
     try {
-      console.log(`[${role.toUpperCase()}]`, values);
-      toast.success(
-        `${role.charAt(0).toUpperCase() + role.slice(1)} sign in successful!`,
-        {
-          description: `Email: ${values.email}`,
-        }
-      );
+      const { statusCode, message } = await login(values);
+      if (statusCode >= 400) {
+        toast.error(message);
+      }
+      toast.success(`${message}`);
+      router.push("/dashboard");
     } catch (error) {
       console.error("Form submission error", error);
       toast.error("Failed to sign in. Please try again.");
@@ -84,7 +87,7 @@ export function SignInForm({ role }: SignInFormProps) {
         />
 
         <Button type="submit" className="w-full">
-          Sign In as {role.charAt(0).toUpperCase() + role.slice(1)}
+          Sign In
         </Button>
       </form>
     </Form>

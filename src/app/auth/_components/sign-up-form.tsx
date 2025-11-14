@@ -10,7 +10,9 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import useAuth from "@/hooks/use-auth";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { z } from "zod";
@@ -19,7 +21,7 @@ const formSchema = z
   .object({
     firstName: z.string().min(2, "First name must be at least 2 characters"),
     lastName: z.string().min(2, "Last name must be at least 2 characters"),
-    email: z.string().email("Invalid email address"),
+    email: z.email("Invalid email address"),
     password: z.string().min(6, "Password must be at least 6 characters"),
     confirmPassword: z
       .string()
@@ -35,6 +37,8 @@ interface SignUpFormProps {
 }
 
 export function SignUpForm({ role }: SignUpFormProps) {
+  const router = useRouter();
+  const { signup } = useAuth();
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -46,21 +50,20 @@ export function SignUpForm({ role }: SignUpFormProps) {
     },
   });
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
+  async function onSubmit(values: z.infer<typeof formSchema>) {
     try {
-      const { confirmPassword, ...dataToSubmit } = values;
-      console.log(`[${role.toUpperCase()}]`, dataToSubmit);
-      toast.success(
-        `${
-          role.charAt(0).toUpperCase() + role.slice(1)
-        } account created successfully!`,
-        {
-          description: `Welcome, ${values.firstName}!`,
-        }
-      );
+      const { confirmPassword, ...rest } = values;
+      const signupData = { ...rest, role };
+      const { statusCode, message } = await signup(signupData);
+      if (statusCode >= 400) {
+        toast.error(message);
+      }
+      toast.success(`${message}`);
+      router.push("/auth/sign-in");
     } catch (error) {
-      console.error("Form submission error", error);
-      toast.error("Failed to create account. Please try again.");
+      const errorMessage =
+        error instanceof Error ? error.message : "Something went wrong";
+      toast.error(errorMessage);
     }
   }
 

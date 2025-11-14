@@ -4,10 +4,13 @@ import { SignUpForm } from "@/app/auth/_components/sign-up-form";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 export default function SignUp() {
   const [role, setRole] = useState<"user" | "admin">("user");
+  useEffect(() => {
+    console.log(`${process.env.NEXT_PUBLIC_BACKEND}`);
+  }, []);
 
   return (
     <div className="min-h-screen flex items-center justify-center p-4">
