@@ -56,16 +56,11 @@ export function SignInForm({ role }: SignInFormProps) {
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-slate-300">Email</FormLabel>
+              <FormLabel>Email</FormLabel>
               <FormControl>
-                <Input
-                  placeholder="Enter your email"
-                  type="email"
-                  className="bg-slate-700 border-slate-600 text-white placeholder:text-slate-400"
-                  {...field}
-                />
+                <Input placeholder="Enter your email" type="email" {...field} />
               </FormControl>
-              <FormMessage className="text-red-400" />
+              <FormMessage />
             </FormItem>
           )}
         />
@@ -75,24 +70,20 @@ export function SignInForm({ role }: SignInFormProps) {
           name="password"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-slate-300">Password</FormLabel>
+              <FormLabel>Password</FormLabel>
               <FormControl>
                 <Input
                   placeholder="Enter your password"
                   type="password"
-                  className="bg-slate-700 border-slate-600 text-white placeholder:text-slate-400"
                   {...field}
                 />
               </FormControl>
-              <FormMessage className="text-red-400" />
+              <FormMessage />
             </FormItem>
           )}
         />
 
-        <Button
-          type="submit"
-          className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2"
-        >
+        <Button type="submit" className="w-full">
           Sign In as {role.charAt(0).toUpperCase() + role.slice(1)}
         </Button>
       </form>

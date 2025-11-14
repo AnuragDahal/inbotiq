@@ -73,16 +73,11 @@ export function SignUpForm({ role }: SignUpFormProps) {
             name="firstName"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-slate-300">First Name</FormLabel>
+                <FormLabel>First Name</FormLabel>
                 <FormControl>
-                  <Input
-                    placeholder="John"
-                    type="text"
-                    className="bg-slate-700 border-slate-600 text-white placeholder:text-slate-400"
-                    {...field}
-                  />
+                  <Input placeholder="John" type="text" {...field} />
                 </FormControl>
-                <FormMessage className="text-red-400" />
+                <FormMessage />
               </FormItem>
             )}
           />
@@ -92,16 +87,11 @@ export function SignUpForm({ role }: SignUpFormProps) {
             name="lastName"
             render={({ field }) => (
               <FormItem>
-                <FormLabel className="text-slate-300">Last Name</FormLabel>
+                <FormLabel>Last Name</FormLabel>
                 <FormControl>
-                  <Input
-                    placeholder="Doe"
-                    type="text"
-                    className="bg-slate-700 border-slate-600 text-white placeholder:text-slate-400"
-                    {...field}
-                  />
+                  <Input placeholder="Doe" type="text" {...field} />
                 </FormControl>
-                <FormMessage className="text-red-400" />
+                <FormMessage />
               </FormItem>
             )}
           />
@@ -112,16 +102,11 @@ export function SignUpForm({ role }: SignUpFormProps) {
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-slate-300">Email</FormLabel>
+              <FormLabel>Email</FormLabel>
               <FormControl>
-                <Input
-                  placeholder="john@example.com"
-                  type="email"
-                  className="bg-slate-700 border-slate-600 text-white placeholder:text-slate-400"
-                  {...field}
-                />
+                <Input placeholder="john@example.com" type="email" {...field} />
               </FormControl>
-              <FormMessage className="text-red-400" />
+              <FormMessage />
             </FormItem>
           )}
         />
@@ -131,16 +116,15 @@ export function SignUpForm({ role }: SignUpFormProps) {
           name="password"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-slate-300">Password</FormLabel>
+              <FormLabel>Password</FormLabel>
               <FormControl>
                 <Input
                   placeholder="Create a password"
                   type="password"
-                  className="bg-slate-700 border-slate-600 text-white placeholder:text-slate-400"
                   {...field}
                 />
               </FormControl>
-              <FormMessage className="text-red-400" />
+              <FormMessage />
             </FormItem>
           )}
         />
@@ -150,24 +134,20 @@ export function SignUpForm({ role }: SignUpFormProps) {
           name="confirmPassword"
           render={({ field }) => (
             <FormItem>
-              <FormLabel className="text-slate-300">Confirm Password</FormLabel>
+              <FormLabel>Confirm Password</FormLabel>
               <FormControl>
                 <Input
                   placeholder="Confirm your password"
                   type="password"
-                  className="bg-slate-700 border-slate-600 text-white placeholder:text-slate-400"
                   {...field}
                 />
               </FormControl>
-              <FormMessage className="text-red-400" />
+              <FormMessage />
             </FormItem>
           )}
         />
 
-        <Button
-          type="submit"
-          className="w-full bg-blue-600 hover:bg-blue-700 text-white font-medium py-2"
-        >
+        <Button type="submit" className="w-full">
           Sign Up as {role.charAt(0).toUpperCase() + role.slice(1)}
         </Button>
       </form>
