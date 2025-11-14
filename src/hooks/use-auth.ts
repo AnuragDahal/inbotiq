@@ -24,7 +24,8 @@ export default function useAuth() {
   const signup = async (data: SignUpData) => {
     console.log(`${process.env.NEXT_PUBLIC_BACKEND}`);
     console.log(`${API.SIGNUP}`);
-    const response = await axios.post(API.SIGNUP, data);
+    const response = await api.post(API.SIGNUP, data);
+
     return response.data;
   };
 

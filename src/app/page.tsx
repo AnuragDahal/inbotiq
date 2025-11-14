@@ -1,7 +1,5 @@
-import React from "react";
+import { redirect } from "next/navigation";
 
-const Home = () => {
-  return <div>page</div>;
-};
-
-export default Home;
+export default function Home() {
+  redirect("/dashboard");
+}
